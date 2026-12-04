@@ -58,15 +58,31 @@
          (deixe "" para usar um fundo colorido com o título)
    info: a linha pequena (capítulos, data, status...)
    ============================================================ */
+  { id: "fanfics", nome: "Fanfics", itens: [
 
+  
+
+  ]},
+  
 /* "" mostra as 4 fileiras. Para mostrar só uma: "fanfics", "artigos", "artes" ou "projetos" */
 const MOSTRAR = "";
 
 const CATEGORIAS = [
 
   /* ---------------- FANFICS ---------------- */
-  { id: "fanfics", nome: "Fanfics", itens: [
-    { titulo: "Título da Fic 1", capa: "",
+   { titulo: "Our Universe", capa: "capas/minhafic.jpg",
+      info: "4 capítulos • Em andamento",
+      sinopse: "Num mundo onde a música é punida com a morte, um jovem botânico encontra um rádio quebrado. A frequência proibida vai unir sete caminhos e acender uma rebelião.",
+      tags: ["Romance", "Cyberpunk" "AU"],
+      links: [ {nome:"Ler no Wattpad", url:"https://www.wattpad.com/story/412046800-all-of-the-universe┃a-bts-fanfic┃pt-br"} ] },
+
+    { titulo: "Eternity led me back to you", capa: "capas/segunda.jpg",
+      info: "0 capítulos • Em breve",
+      sinopse: "Outra sinopse.",
+      tags: ["Romance", "Sobrenatural", "AU"],
+      links: [ {nome:"Em produção", url:"https://..."} ] }, { id: "fanfics", nome: "Fanfics", itens: [
+    
+      { titulo: "Título da Fic 1", capa: "",
       info: "12 capítulos • Em andamento",
       sinopse: "Escreva aqui a sinopse da sua história.",
       tags: ["Romance", "Slow burn"],
@@ -80,11 +96,32 @@ const CATEGORIAS = [
   ]},
 
   /* ------------- ARTIGOS E BLOG ------------ */
-  { id: "artigos", nome: "Artigos e Blog", itens: [
-    { titulo: "Título do artigo", capa: "",
+{ id: "artigos", nome: "Artigos e Blog", itens: [
+  { titulo: "Meninas Boas vão pro Inferno - pt.1", capa: "capas/meninas1.gif",
+    info: "Leitura de 8 min",
+    sinopse: "Análise política sobre como 'boas meninas' vão pro inferno, ou trarão o inferno até nós. Ao som de Billie Eilish",
+    tags: ["Artigo", "Opinião", "Política", "Feminismo", "2026"],
+    links: [ {nome:"Ler no Substack", url:"https://miau01.substack.com/p/pt1-meninas-boas-vao-pro-inferno"} ] },
+
+  { titulo: "Meninas Boas vão pro Inferno - pt.2", capa: "capas/meninas2.gif",
+    info: "Leitura de 8 min",
+    sinopse: "Análise política sobre como 'boas meninas' vão pro inferno, ou trarão o inferno até nós. Ao som de Billie Eilish",
+    tags: ["Artigo", "Opinião", "Política", "Feminismo", "2026"],
+    links: [ {nome:"Leia no Substack", url:"https://miau01.substack.com/p/pt2-meninas-boas-vao-pro-inferno"} ] },
+]},
+  ]},
+
+   { titulo: "Posso Voltar a ser Fútil?", capa: "",
       info: "Leitura de 5 min",
-      sinopse: "Resumo do texto.",
-      tags: ["Blog"],
+      sinopse: "A casa das coelhinhas, clássico dos anos 2000 revisitado durante a minha crise dos 20.",
+      tags: ["Blog", "Opinião", "Artigo", "Feminismo", "Cinema"],
+      links: [ {nome:"Leia no Substack", url:"https://miau01.substack.com/p/posso-voltar-a-ser-futil-16"} ] },
+  ]},
+
+      { titulo: "A Crise é Artística", capa: "",
+      info: "Leitura de 8 min",
+      sinopse: "Prilili e as lacunas que a IA está desesperada pra te convencer que ela deveria preencher",
+      tags: ["Blog", "Opinião", Artigo, "Arte", "Tecnologia"],
       links: [ {nome:"Ler artigo", url:"https://example.com/"} ] },
   ]},
 
