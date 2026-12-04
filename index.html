@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minhas Fanfics</title>
+<style>
+  :root{
+    --fundo:#0f0d13;      /* cor de fundo do widget */
+    --painel:#1d1a24;     /* cor do card aberto */
+    --texto:#f5f2fa;
+    --suave:#b8b1c6;
+    --destaque:#e5486d;   /* cor dos botões */
+    --largura:170px;      /* largura de cada capa */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden}
+  body{background:var(--fundo);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .palco{position:relative;height:100%;min-height:460px;display:flex;flex-direction:column;justify-content:center}
+  h1{font-size:22px;padding:0 24px 4px}
+  .area{position:relative}
+  .trilho{display:flex;gap:12px;overflow-x:auto;padding:14px 0;scrollbar-width:none}
+  .trilho::-webkit-scrollbar{display:none}
+  .card{flex:0 0 var(--largura);aspect-ratio:2/3;border:0;border-radius:8px;overflow:hidden;cursor:pointer;background:var(--painel);color:inherit;font:inherit}
+  .card:focus-visible,.aberto a:focus-visible,.seta:focus-visible,.fechar:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+  .capa{width:100%;height:100%;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:12px;text-align:left;font-weight:700;font-size:17px;line-height:1.2}
+  .seta{position:absolute;top:14px;bottom:14px;width:42px;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:30px;cursor:pointer;opacity:0;transition:opacity .2s;z-index:2}
+  .area:hover .seta,.seta:focus-visible{opacity:1}
+  .esq{left:0}.dir{right:0}
+  .aberto{position:absolute;z-index:5;width:320px;max-width:calc(100% - 16px);max-height:calc(100% - 16px);display:flex;flex-direction:column;background:var(--painel);border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.75);opacity:0;visibility:hidden;transform:scale(.85);transition:opacity .18s,transform .18s,visibility .18s}
+  .aberto.visivel{opacity:1;visibility:visible;transform:scale(1)}
+  .topo{flex:0 0 150px;position:relative}
+  .topo .capa{background-position:center 25%;font-size:21px;text-shadow:0 2px 8px #000}
+  .fechar{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-size:18px;cursor:pointer}
+  .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:9px;overflow-y:auto}
+  .meta{font-size:13px;color:var(--suave)}
+  .sinopse{font-size:14px;line-height:1.45;max-height:102px;overflow-y:auto;flex-shrink:0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11px;padding:3px 9px;border-radius:99px;border:1px solid #4a4358;color:var(--suave)}
+  .links{display:flex;flex-wrap:wrap;gap:8px}
+  .links a{background:var(--destaque);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:8px 13px;border-radius:6px}
+  @media (max-width:520px){:root{--largura:130px}.seta{display:none}}
+  @media (prefers-reduced-motion:reduce){.aberto{transition:none}}
+</style>
+</head>
+<body>
+
+<main class="palco" id="palco">
+  <h1 id="titulo"></h1>
+  <div class="area">
+    <button class="seta esq" aria-label="Voltar">&#8249;</button>
+    <div class="trilho" id="trilho"></div>
+    <button class="seta dir" aria-label="Avançar">&#8250;</button>
+  </div>
+  <div class="aberto" id="aberto"></div>
+</main>
+
+<script>
+/* ============================================================
+   EDITE SÓ AQUI
+   capa: link da imagem ou caminho tipo "capas/minhafic.jpg"
+         (deixe "" para usar um fundo colorido com o título)
+   Para adicionar uma fic, copie um bloco { ... }, e cole com vírgula.
+   ============================================================ */
+const TITULO = "Minhas Fanfics";
+
+const FICS = [
+  {
+    titulo: "Título da Fic 1",
+    capa: "",
+    sinopse: "Escreva aqui a sinopse da sua história. Se ela for longa, dá para rolar o texto dentro do card.",
+    tags: ["Romance", "Slow burn", "AU"],
+    capitulos: 12,
+    status: "Em andamento",
+    links: [ {nome:"Ler no AO3", url:"https://archiveofourown.org/"},
+             {nome:"Wattpad",    url:"https://www.wattpad.com/"} ]
+  },
+  {
+    titulo: "Título da Fic 2",
+    capa: "",
+    sinopse: "Outra sinopse de exemplo.",
+    tags: ["Ficção científica", "Angst"],
+    capitulos: 1,
+    status: "Concluída",
+    links: [ {nome:"Ler no Spirit", url:"https://www.spiritfanfiction.com/"} ]
+  },
+  {
+    titulo: "Título da Fic 3",
+    capa: "",
+    sinopse: "Mais uma sinopse de exemplo.",
+    tags: ["Comédia", "Fluff"],
+    capitulos: 5,
+    status: "Em andamento",
+    links: [ {nome:"Ler no Wattpad", url:"https://www.wattpad.com/"} ]
+  },
+  {
+    titulo: "Título da Fic 4",
+    capa: "",
+    sinopse: "E a quarta, para completar a fileira.",
+    tags: ["Mistério", "Drama"],
+    capitulos: 23,
+    status: "Hiato",
+    links: [ {nome:"Ler no AO3", url:"https://archiveofourown.org/"} ]
+  }
+];
+/* ================= fim da parte editável ==================== */
+
+const $ = id => document.getElementById(id);
+const palco = $("palco"), trilho = $("trilho"), aberto = $("aberto");
+const CORES = [["#7b2ff7","#240b4d"],["#e5486d","#3d0a1c"],["#0f9b8e","#06302d"],["#e08a1e","#42220a"],["#2f6bf7","#0b1a4d"]];
+const COPIAS = 5, MEIO = 2;
+let larguraBloco = 0, repeticoes = 0, timerAbrir, timerFechar, timerRolagem, atual = null;
+
+function el(tag, classe, texto){
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texto !== undefined) e.textContent = texto;
+  return e;
+}
+
+function capa(i){
+  const f = FICS[i], c = CORES[i % CORES.length];
+  const d = el("div","capa", f.capa ? "" : f.titulo);
+  const gradiente = `linear-gradient(150deg,${c[0]},${c[1]})`;
+  d.style.backgroundImage = f.capa ? `url("${encodeURI(f.capa)}"), ${gradiente}` : gradiente;
+  return d;
+}
+
+function montar(){
+  if (!FICS.length) return;
+  const passo = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--largura")) + 12;
+  const r = Math.max(1, Math.ceil((trilho.clientWidth + passo) / (passo * FICS.length)));
+  if (r === repeticoes) return;
+  repeticoes = r;
+  fechar();
+  trilho.textContent = "";
+  for (let c = 0; c < COPIAS; c++)
+    for (let k = 0; k < r; k++)
+      FICS.forEach((f,i) => {
+        const b = el("button","card");
+        b.type = "button";
+        b.setAttribute("aria-label", f.titulo);
+        if (c !== MEIO || k) b.tabIndex = -1;
+        b.append(capa(i));
+        b.onpointerenter = e => { if (e.pointerType === "mouse") { clearTimeout(timerFechar); clearTimeout(timerAbrir); timerAbrir = setTimeout(() => abrir(b,i), 300); } };
+        b.onpointerleave = e => { if (e.pointerType === "mouse") { clearTimeout(timerAbrir); agendarFechar(); } };
+        b.onclick = () => abrir(b,i);
+        trilho.append(b);
+      });
+  larguraBloco = passo * FICS.length * r;
+  trilho.scrollLeft = larguraBloco * MEIO;
+}
+
+function abrir(card, i){
+  clearTimeout(timerAbrir); clearTimeout(timerFechar);
+  const f = FICS[i];
+  atual = card;
+  aberto.textContent = "";
+
+  const topo = el("div","topo"), img = capa(i);
+  img.textContent = f.titulo;
+  const x = el("button","fechar","×");
+  x.setAttribute("aria-label","Fechar");
+  x.onclick = fechar;
+  topo.append(img, x);
+
+  const info = el("div","info");
+  info.append(el("div","meta", `${f.capitulos} ${f.capitulos === 1 ? "capítulo" : "capítulos"} • ${f.status}`));
+  info.append(el("p","sinopse", f.sinopse));
+  const tags = el("div","tags");
+  f.tags.forEach(t => tags.append(el("span","",t)));
+  const links = el("div","links");
+  f.links.forEach(l => {
+    const a = el("a","",l.nome);
+    a.href = l.url; a.target = "_blank"; a.rel = "noopener";
+    links.append(a);
+  });
+  info.append(tags, links);
+  aberto.append(topo, info);
+
+  const p = palco.getBoundingClientRect(), c = card.getBoundingClientRect();
+  const w = aberto.offsetWidth, h = aberto.offsetHeight;
+  const limitar = (v, max) => Math.max(8, Math.min(v, max));
+  aberto.style.left = limitar(c.left - p.left + c.width/2 - w/2, p.width - w - 8) + "px";
+  aberto.style.top  = limitar(c.top - p.top + c.height/2 - h/2, p.height - h - 8) + "px";
+  aberto.classList.add("visivel");
+}
+
+function fechar(){ clearTimeout(timerAbrir); aberto.classList.remove("visivel"); atual = null; }
+function agendarFechar(){ clearTimeout(timerFechar); timerFechar = setTimeout(fechar, 220); }
+
+aberto.onpointerenter = () => clearTimeout(timerFechar);
+aberto.onpointerleave = e => { if (e.pointerType === "mouse") agendarFechar(); };
+
+/* rolagem infinita: quando a rolagem para, volta para o bloco do meio */
+function recentrar(){
+  if (!larguraBloco) return;
+  const desloc = ((trilho.scrollLeft % larguraBloco) + larguraBloco) % larguraBloco;
+  const alvo = larguraBloco * MEIO + desloc;
+  if (Math.abs(alvo - trilho.scrollLeft) > 1) trilho.scrollLeft = alvo;
+}
+trilho.addEventListener("scroll", () => {
+  if (atual) fechar();
+  clearTimeout(timerRolagem);
+  timerRolagem = setTimeout(recentrar, 150);
+}, {passive:true});
+
+/* roda do mouse rola para os lados */
+trilho.addEventListener("wheel", e => {
+  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); trilho.scrollLeft += e.deltaY; }
+}, {passive:false});
+
+const pular = dir => { recentrar(); trilho.scrollBy({left: dir * trilho.clientWidth * .8, behavior:"smooth"}); };
+document.querySelector(".esq").onclick = () => pular(-1);
+document.querySelector(".dir").onclick = () => pular(1);
+addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
+addEventListener("resize", () => { montar(); fechar(); });
+
+$("titulo").textContent = TITULO;
+montar();
+</script>
+</body>
+</html>
